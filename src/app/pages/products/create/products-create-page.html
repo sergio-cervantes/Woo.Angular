@@ -1,0 +1,44 @@
+<form
+  [formGroup]="productForm"
+  (ngSubmit)="onSubmit()"
+  class="product-form grid grid-cols-[max-content,1fr] grid-rows-4"
+>
+  <label for="name" class="text-lg row-start-1 col-start-1">Nombre:</label>
+
+  <input
+    autofocus
+    id="name"
+    pInputText
+    formControlName="name"
+    placeholder="Escribe aquí el nombre del producto 👈"
+    class="row-start-1 col-start-2"
+  />
+
+  @if (productForm.get('name')?.invalid && productForm.get('name')?.touched) {
+  
+  }
+
+  <label for="description" class="row-start-2 col-start-1 text-lg">Descripción:</label>
+
+  <input
+    id="description"
+    pInputText
+    formControlName="description"
+    placeholder="Escribe aquí la descripción 👈"
+    class="row-start-2 cols-start-2"
+  />
+
+  <label for="qty" class="text-lg row-start-3 col-start-1">Cantidad:</label>
+
+  <input id="qty" pInputNumber formControlName="qty" class="row-start-3 col-start-2" />
+
+  <button
+    pButton
+    type="submit"
+    aria-label="Agregar producto"
+    class="row-start-4 col-start-2 submit-button"
+  >
+    <span class="pi pi-box" style="margin-right: 0.5rem"></span>
+    <span class="pi pi-plus"></span>
+  </button>
+</form>

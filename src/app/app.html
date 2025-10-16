@@ -1,0 +1,22 @@
+<div class="super-div">
+  <div class="top-toolbar">
+    <img src="assets/woo-bg-white.png" alt="Logotipo" class="logo-woo" />
+    <span class="splitter"></span>
+    <p-menubar [model]="menu" />
+    <span class="splitter"></span>
+  </div>
+
+  <div class="div-router-container">
+    <div>
+      <router-outlet>
+        @if (title) {
+        <div class="pb-3">{{ title }}</div>
+        } @if (state.message) {
+        <div class="px-5 {{ state.styleClasses }}">
+          {{ state.message }}
+        </div>
+        }
+      </router-outlet>
+    </div>
+  </div>
+</div>

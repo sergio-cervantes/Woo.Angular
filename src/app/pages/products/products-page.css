@@ -1,0 +1,18 @@
+.input-search {
+  padding: 2px;
+  width: 600px;
+  border: 1px solid var(--dark);
+}
+
+.input-search:hover {
+  border: 1px solid var(--darker);
+}
+
+.p-button-submit {
+  background-color: var(--dark);
+  color: var(--lightest);
+  font-weight: bold;
+  padding: 8px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+}

@@ -1,0 +1,88 @@
+.product-form {
+  outline: 2px solid var(--fun);
+  gap: 1rem;
+  width: 100%;
+  align-items: center;
+  padding: 1.5rem;
+  background-color: var(--color-background);
+  border-radius: 12px;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.product-form label {
+  color: var(--color-text);
+  display: block;
+  padding: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.product-form > * {
+  min-width: 0;
+}
+
+.product-form input,
+.product-form .p-inputtext {
+  width: 40rem;
+  min-width: 0;
+  padding: 0.65rem 1rem;
+  border: 2px solid var(--color-border);
+  border-radius: 8px;
+  background-color: white;
+  font-size: 1rem;
+  color: var(--color-text);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+  outline: none;
+}
+
+.product-form input:hover,
+.product-form .p-inputtext:hover {
+  border-color: var(--color-primary-light);
+}
+
+.product-form input:focus,
+.product-form .p-inputtext:focus,
+.product-form input:focus-visible,
+.product-form .p-inputtext:focus-visible {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(211, 84, 0, 0.15);
+  transform: translateY(-1px);
+}
+
+.product-form input.ng-invalid.ng-touched,
+.product-form .p-inputtext.ng-invalid.ng-touched {
+  border-color: var(--color-error);
+}
+
+.product-form input.ng-invalid.ng-touched:focus,
+.product-form .p-inputtext.ng-invalid.ng-touched:focus {
+  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.15);
+}
+
+.product-form > div:last-child {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.submit-button {
+  color: var(--light);
+  background-color: var(--dark);
+  border-radius: 50%;
+  width: 65px;
+  aspect-ratio: 1;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(139, 90, 43, 0.25);
+  cursor: pointer;
+  margin-left: auto;
+}
+
+.submit-button:hover {
+  background-color: var(--lightest);
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 10px rgba(139, 90, 43, 0.35);
+}
+
+.submit-button:active {
+  transform: translateY(0) scale(1);
+  box-shadow: 0 3px 5px rgba(139, 90, 43, 0.25);
+}

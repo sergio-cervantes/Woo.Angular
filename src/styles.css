@@ -1,0 +1,30 @@
+@import 'tailwindcss';
+
+:root {
+  --darkest: black;
+  --darker: brown;
+  --dark: orangered;
+  --medium: orange;
+  --light: rgb(255, 255, 246);
+  --lightest: white;
+  --fun: greenyellow;
+  --color-primary: #d35400; /* Naranja intenso (ej. "Pumpkin") */
+  --color-primary-light: #e67e22; /* Naranja suave */
+  --color-accent: #c0392b; /* Rojo tierra */
+  --color-border: #bdc3c7; /* Gris suave para bordes inactivos */
+  --color-border-focus: var(--color-primary);
+  --color-background: #fdf9f5; /* Fondo crema muy claro */
+  --color-text: #2c3e50; /* Texto oscuro */
+  --color-error: #e74c3c; /* Rojo para errores */
+  --color-success: #27ae60; /* Verde opcional (si necesitas feedback positivo) */
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  width: 100%;
+  color: var(--darker);
+  display: flex;
+  justify-items: center;
+  align-items: center;
+  justify-content: center;
+}

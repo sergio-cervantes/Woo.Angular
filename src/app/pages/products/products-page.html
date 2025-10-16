@@ -1,0 +1,18 @@
+<h2 class="font-bold text-lg">Lista de mis productos</h2>
+
+<div class="div-search">
+  <input
+    pInputText
+    #inputSearch
+    type="text" 
+    placeholder="Escribe aquí lo que quieras buscar 👈"
+    class="input-search"
+    [(ngModel)]="searchText"
+    (input)="getMatchingProducts($event)"
+  />
+  <p-button
+    icon="pi pi-search"
+    type="submit"
+    class="p-button-submit ml-2"
+  />
+</div>
