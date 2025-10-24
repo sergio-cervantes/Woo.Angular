@@ -1,4 +1,4 @@
-export interface ProductCreateRequest {
+export interface ProductCreateProps {
   name: string,
   description: string,
   qty: number,

@@ -11,23 +11,17 @@ import { StateProps } from '@interfaces/state-props';
 export class AppHandler {
   private title = new BehaviorSubject<string>('');
   title$ = this.title.asObservable();
-  private statusMessage = new BehaviorSubject<StateProps>(this.emptyState());
+  private statusMessage = new BehaviorSubject<StateProps>(this.emptyStatusMessage());
   statusMessage$ = this.statusMessage.asObservable();
 
-  setTitle(title: string) {
+  setPageTitle(title: string) {
     this.title.next(title);
   }
 
   setStatusMessage(status: StateProps) {
     /*
     Usefull icons:
-        ✅ 🟢
-        👍	Pulgar arriba	Aprobación, gusto, éxito, de acuerdo.
-        💯	Signo de 100 puntos	Puntaje perfecto, "Lo has clavado", éxito total.
-        🌟	Estrella brillante	Éxito, calidad superior, logro.
-        🎉	Trompeta de fiesta	Celebración, logro, éxito de un proceso.
-        🏆	Copa de trofeo	Victoria, gran logro, éxito.
-        ✨	Destellos	Mejora, magia, algo que ha salido muy bien.
+        ✅ 🟢 👍 💯 🎯 🌟 🎉 🏆 ✨
         ✔️	Marca de verificación (más simple)	Correcto, finalizado.
         💚	Corazón verde	Éxito, salud, bienestar, sentimiento positivo.
         ⚠️	Señal de advertencia (triángulo con signo de exclamación)	Precaución, alerta no crítica, aviso general, algo que revisar.
@@ -52,6 +46,10 @@ export class AppHandler {
         🔨	Martillo y llave inglesa	Fix o corregir errores ("Bug fix").
     */
     switch (status.state) {
+      case 'none':
+        status.message = '';
+        status.styleClasses = '';
+        break;
       case 'success':
         status.message = `▷ ${status.message} ◁ 💚`;
         status.styleClasses = 'text-green-700 bg-green-100';
@@ -75,10 +73,9 @@ export class AppHandler {
     this.statusMessage.next(status);
   }
 
-  emptyState(): StateProps {
+  emptyStatusMessage(): StateProps {
     return {
-      state: 'info',
-      message: '',
+      state: 'none'
     };
   }
 }

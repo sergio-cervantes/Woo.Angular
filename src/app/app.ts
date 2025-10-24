@@ -6,7 +6,7 @@ import { Component } from '@angular/core';
 import { MenubarModule } from 'primeng/menubar';
 import { MenuItem } from 'primeng/api';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
-import { AppHandler } from '@services/app-handler/app-handler';
+import { AppHandler } from '@services/app-handler';
 import { StateProps } from '@interfaces/state-props';
 
 @Component({
@@ -28,7 +28,7 @@ export class App {
       }
     });
 
-    this.state = appHandler.emptyState();
+    this.state = appHandler.emptyStatusMessage();
 
     this.appHandler.statusMessage$.subscribe(props => {
       this.state = props;

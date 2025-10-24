@@ -1,4 +1,5 @@
 <div class="super-div">
+
   <div class="top-toolbar">
     <img src="assets/woo-bg-white.png" alt="Logotipo" class="logo-woo" />
     <span class="splitter"></span>
@@ -9,14 +10,17 @@
   <div class="div-router-container">
     <div>
       <router-outlet>
+
         @if (title) {
-        <div class="pb-3">{{ title }}</div>
-        } @if (state.message) {
-        <div class="px-5 {{ state.styleClasses }}">
+        <div class="pb-3 text-lg font-bold">{{ title }}</div>
+        } @if (state && state.state !== 'none') {
+        <div class="p-2 {{ state.styleClasses }}">
           {{ state.message }}
         </div>
         }
+
       </router-outlet>
     </div>
   </div>
+
 </div>

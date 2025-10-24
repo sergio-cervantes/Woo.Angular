@@ -1,40 +1,76 @@
-<form
-  [formGroup]="productForm"
-  (ngSubmit)="onSubmit()"
-  class="product-form grid grid-cols-[max-content,1fr] grid-rows-4"
->
+<form (ngSubmit)="onSubmit()" class="product-form grid grid-cols-[max-content,1fr] grid-rows-4">
   <label for="name" class="text-lg row-start-1 col-start-1">Nombre:</label>
 
-  <input
-    autofocus
-    id="name"
-    pInputText
-    formControlName="name"
-    placeholder="Escribe aquí el nombre del producto 👈"
-    class="row-start-1 col-start-2"
-  />
+  <div class="row-start-1 col-start-2">
+    <validation-wrapper
+      inputName="name"
+      placeholderText="Escribe aquí el nombre del producto 👈"
+      [variable]="product2Create.name"
+      (valueChange)="product2Create.name = $event"
+      [maxLength]="300"
+      [blockEmpty]="true"
+    ></validation-wrapper>
 
-  @if (productForm.get('name')?.invalid && productForm.get('name')?.touched) {
-  
-  }
+    <!-- <input
+      pInputText
+      autofocus
+      name="name"
+      [(ngModel)]="product2Create.name"
+      placeholder="Escribe aquí el nombre del producto 👈"
+    />
+
+    <validation-message
+      message="El nombre no puede estar vacío."
+      [isVisible]="product2Create.name === ''"
+    ></validation-message>
+
+    <validation-message
+      message="El nombre no puede tener más de 300 caracteres."
+      [isVisible]="product2Create.name.length > 300"
+    ></validation-message> -->
+  </div>
 
   <label for="description" class="row-start-2 col-start-1 text-lg">Descripción:</label>
 
-  <input
-    id="description"
-    pInputText
-    formControlName="description"
-    placeholder="Escribe aquí la descripción 👈"
-    class="row-start-2 cols-start-2"
-  />
+  <div class="row-start-2 col-start-2">
+    <validation-wrapper
+      elementType="textarea"
+      inputName="description"
+      [rows]="4"
+      maxlength="5"
+      [variable]="product2Create.description"
+      placeholderText="Escribe aquí la descripción 👈"
+    ></validation-wrapper>
+  </div>
+
+  <!-- <div class="row-start-2 col-start-2">
+    <textarea
+      pTextarea
+      id="description"
+      name="description"
+      [rows]="4"
+      maxlength="3000"
+      [(ngModel)]="product2Create.description"
+      placeholder="Escribe aquí la descripción 👈"
+      class="textarea-description"
+    ></textarea>
+  </div> -->
 
   <label for="qty" class="text-lg row-start-3 col-start-1">Cantidad:</label>
 
-  <input id="qty" pInputNumber formControlName="qty" class="row-start-3 col-start-2" />
+  <input
+    id="qty"
+    name="qty"
+    pInputNumber
+    class="row-start-3 col-start-2"
+    placeholder="Escribe aquí la cantidad 👈"
+  />
 
   <button
     pButton
     type="submit"
+    id="submit"
+    name="submit"
     aria-label="Agregar producto"
     class="row-start-4 col-start-2 submit-button"
   >

@@ -6,17 +6,18 @@
   --dark: orangered;
   --medium: orange;
   --light: rgb(255, 255, 246);
+  --lighter: #fdf9f5;
   --lightest: white;
   --fun: greenyellow;
-  --color-primary: #d35400; /* Naranja intenso (ej. "Pumpkin") */
-  --color-primary-light: #e67e22; /* Naranja suave */
-  --color-accent: #c0392b; /* Rojo tierra */
-  --color-border: #bdc3c7; /* Gris suave para bordes inactivos */
+  --fun-2nd: #3b82f6;
+  --color-primary: #d35400;
+  --color-primary-light: #e67e22; 
+  --color-border: #bdc3c7;
   --color-border-focus: var(--color-primary);
-  --color-background: #fdf9f5; /* Fondo crema muy claro */
-  --color-text: #2c3e50; /* Texto oscuro */
-  --color-error: #e74c3c; /* Rojo para errores */
-  --color-success: #27ae60; /* Verde opcional (si necesitas feedback positivo) */
+  --color-background: var(--lighter);
+  --color-text: #2c3e50;
+  --color-error: #e74c3c;
+  --color-success: #27ae60;
 }
 
 body {

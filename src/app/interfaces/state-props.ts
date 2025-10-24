@@ -1,6 +1,5 @@
 export interface StateProps {
-  title?: string,
-  message: string,
-  state: 'info' | 'success' | 'warning' | 'error',
-  styleClasses?: string
+  state: 'none' | 'info' | 'success' | 'warning' | 'error';
+  message?: string;
+  styleClasses?: string;
 }
